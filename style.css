@@ -1,0 +1,365 @@
+/* Configuración general. Se aplica a todas las etiquetas */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+    scroll-padding-top: 15rem;
+}
+::-webkit-scrollbar{
+    width: 0.5rem;
+}
+::-webkit-scrollbar-track{
+   background-color: #fff;
+}
+::-webkit-scrollbar-thumb{
+   background-color: #000;
+   border-radius: 2rem;
+}
+
+
+::selection{
+    background-color: #000;
+    color: #fff;
+}
+
+
+/* Escribimos una clase para los botones de cualquier sección */
+.btn{
+    background-color: #000;
+    color: #fff;
+    width: fit-content;
+    padding: 0.8rem 2rem;
+    border-radius: 1rem;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: 0.2s ease;
+
+}
+.btn:hover{
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1  );
+    transform: translateY(-3px);
+}
+
+/* Propiedades que se heredan */
+body{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: #111;
+    background-color: #fff;
+}
+
+header{
+    /* Padding es el espacio que deja dentro de la etiqueta antes de escribir */
+    /* Primer valor: arriba y abajo */
+    /* Segundo valor: laterales */
+    /* clamp(12px, 3vw, 24px) significa que adopta primeramente el valor del 3% del ancho de la pantalla - 3 view width. Si la pantalla es más chica, es el 3% de ese tamaño, pero nunca menos de 12px, y si la pantalla es más grande, será también el 3% pero nunca más grande de 24px */
+    /* En los laterales el 7% es el 7% del tamaño del padre, que en este caso es el body, que tiene ancho 100% de la pantalla */
+    padding: clamp(12px, 3vw, 24px) 7%;
+    text-align: center;
+    border: 1px solid #e5e7eb;
+
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: #fff;
+    z-index: 3;
+
+}
+
+header h1{
+    /* 1rem=16px => 3rem=48px */
+   font-size: 3rem; 
+   font-weight: 800;
+   letter-spacing: -2px;
+}
+header p{
+    color: #666;
+    line-height: 1.8;
+    /* margin es el espacio que deja en los costados fuera de la etiqueta. Primer valor arriba y abajo 0.8*16px= 12.8px arriba y 12.8px abajo. En los laterales cero porque lo centramos en el padre. */
+    margin: 0.8rem 0;
+}
+header p strong{
+    color: #000;
+}
+
+header ul{
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap:0.5rem;
+    /*Cuando no entran en el espacio disponible, bajan  */
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+}
+
+header ul li a{
+    text-decoration: none;
+    color: currentColor;
+    /* esto es para que si hay dos o más palabras no baje cuando no entra */
+    white-space: nowrap;
+
+    border: 1px solid #e5e7eb;
+    /* Cuando hay 3 valores: arriba - laterales - abajo */
+    padding: 0.5rem 1.6rem 0.8rem;
+    border-radius: 2rem;
+    /* Para que la transición sea suave */
+    transition: 0.2s ease;
+}
+
+
+/* Cuando el mouse está encima */
+header ul li a:hover{
+    background-color: #000;
+    color: #fff;
+}
+
+main{
+    /* Toma como máximo ancho el 90% del padre. Tenemos siempre un borde lateral. Pero en pantallas muy grandes cuando el 90% es mayor a 1150px, queda ahí. Toma el menor valor en pixeles de esos dos. */
+    max-width: min(1150px, 90%);
+    /*  para que lo centre */
+    margin: auto;
+    padding: 3rem 0 7rem;
+    /*  las section se escriben en su interior teniendo en cuenta ese espacio. Arriba - laterales- abajo */
+
+    /* El display siempre aplica a los hijos */
+    display: grid;
+    gap:3rem;
+}
+
+main section{
+    /* Como tenemos varias secciones iguales. Le damos propiedades en general para todas las section */
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    padding: 2.8rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1  );
+
+}
+main section h2{
+    font-size:2rem;
+    margin-bottom: 2rem;
+    letter-spacing: -1px;
+}
+
+main section h3{
+    margin: 2rem 0 1rem;
+}
+main section article{
+    display: grid;
+    gap:1.1rem;
+}
+
+ul,ol{
+    margin-left: 2rem;
+   
+}
+ul{
+ list-style-type: square;
+}
+ul li, ol li {
+    margin: 0.8rem 0;;
+}
+main section#accion aside{
+    margin: 1.5rem;
+    background-color: #f8f8f8;
+    padding: 2rem;
+    border-radius: 0.8rem;
+    border-left: 4px solid #000;
+}
+main section#mercado blockquote{
+    margin: 1.5rem;
+    background-color: #f8f8f8;
+    padding: 2rem;
+    border-left: 4px solid #000;
+}
+
+main section#resumen table{
+   border-collapse: collapse; 
+   width: 100%;
+   overflow: hidden;
+   border-radius: 1rem;
+}
+
+table caption{
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+}
+table thead{
+    background-color: #000;
+    color: #fff;
+}
+
+table th, table td{
+    padding: 1.1rem;
+    border: 1px solid #e5e7eb;
+    text-align: left;
+}
+/* tr=fila even=par. Aplica a las filas pares */
+table tr:nth-child(even){
+    background-color: #fafafa;
+}
+
+/* Cuando el mouse pasa por encima de una fila */
+table tbody tr:hover{
+    background-color: #f2f2f2;
+}
+
+main section#conclusion img{
+    width: 80%;
+    height: 350px;
+    /* la organiza para que se vea bien cubriendo el espacio disponible. */
+    object-fit: cover;
+    /* La centra */
+    margin: 0 auto;
+}
+main section#conclusion button{
+    margin: 0 auto;
+}
+
+main section#conclusion dialog{
+    /* Lo deja fijo donde le indicamos */
+    position: fixed;
+    /* así le indicamos */
+    top:50%;
+    left: 50%;
+    /*  con lo anterior queda centrado el origen. El 50% de la pantalla */
+    /* con el transform, lo trasladamos en un 50% de su tamaño */
+    transform: translate(-50%,-50%);
+
+    max-height: 85vh;
+
+    overflow: auto;
+    padding: 2rem;
+    border-radius: 1.2rem;
+
+}
+main section#conclusion dialog button{
+    margin-top: 1rem;
+}
+
+main section#conclusion dialog::backdrop{
+    background-color: rgba(0,0,0,0.45  );
+    backdrop-filter: blur(15px);
+}
+form fieldset{
+    border: 1px solid #e5e7eb;
+    border-radius: 1rem;
+    padding: 2rem;
+}
+form legend{
+    font-weight: 700;
+    padding: 0 0.5rem;
+}
+
+form select{
+    margin-top: 0.8rem;
+    padding: 1rem;
+    border-radius: 0.8rem;
+    border: 1px solid #e5e7eb;
+    width: fit-content;
+    max-width: 100%;
+    padding-right: 40px;
+
+    appearance: none;
+    background-image: url('imagenes/flecha-select.svg');
+    background-repeat: no-repeat;
+    background-position: right 18px center;
+
+}
+
+form input[type="checkbox"]{
+    transform: scale(1.2);
+    accent-color: #000;
+}
+form button.btn{
+    font-size: 1rem;
+    margin-top: 1.2rem;
+}
+details{
+    border: 1px solid #e5e7eb;
+    padding: 1.2rem;
+    border-radius: 0.5rem;
+}
+details summary{
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+audio, video{
+    display: block;
+    margin: 0 auto;
+    margin-top: 1rem;
+}
+
+footer{
+    margin-top: 2rem;
+    padding: 3rem 7%;
+    background-color: #fafafa;
+
+    display: grid;
+    gap:1rem;
+    color: #666;
+}
+footer p strong{
+    color: #000;
+}
+footer a{
+    text-decoration: none;
+}
+footer hr{
+    margin: 1rem 0;
+}
+footer small{
+    color: #999;
+}
+
+
+
+
+
+
+
+/* Para mejorar en pantallas menores */
+
+/* @media significa si sucede esto() aplicar lo siguiente */
+/* No es una traducción literal. Se inventó así y significa que si sucede la condición que esá entre paréntesis, a los selectores nombrados, se aplica prioritariamente estas propiedades en cascada (la de abajo tiene prioridad) */
+@media (max-width:1024px) {
+    header{
+        padding: 1rem 4%;
+    }
+    header ul li{
+        margin: 0.8rem;
+    }
+}
+
+@media (max-width:768px) {
+    html{
+        font-size: 15px;
+    }
+    header{
+        position: static;
+    }
+    header h1{
+        font-size: 2.5rem;
+    }
+    main section#resumen table{
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+}
+@media(max-width:450px){
+    header h1{
+        font-size: 2rem;
+        letter-spacing: -1px;
+    }
+    header ul li a{
+        padding: 0.3rem 1.6rem 0.6rem;
+    }
+}
